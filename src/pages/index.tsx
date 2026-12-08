@@ -234,8 +234,8 @@ function Review(): ReactNode {
         </div>
         <p className="dl-more">
           Each finding is checked against the code before it is reported, and says whether this change introduced it.
-          A bug that was already there is reported but doesn’t fail the review. To review a diff with no plan, give
-          review-impl the diff range.
+          A bug that was already there is reported but doesn’t fail the review. To review a diff with no plan, give{' '}
+          <code>review-impl</code> the diff range.
         </p>
       </div>
     </section>

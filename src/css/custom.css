@@ -31,7 +31,7 @@
   --ifm-heading-font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
   --ifm-font-family-monospace: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ifm-heading-font-weight: 700;
-  --ifm-navbar-background-color: rgba(251, 251, 254, 0.85);
+  --ifm-navbar-background-color: rgba(251, 251, 254, 1);
   --ifm-navbar-shadow: inset 0 -1px 0 var(--dl-line);
 }
 
@@ -53,17 +53,13 @@
   --dl-line: rgba(255, 255, 255, 0.08);
 
   --ifm-background-surface-color: #1d2024;
-  --ifm-navbar-background-color: rgba(22, 24, 27, 0.85);
+  --ifm-navbar-background-color: rgba(22, 24, 27, 1);
 }
 
 html { scroll-behavior: smooth; }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.08; }
 
-/* The blur would clip the mobile sidebar to the bar's height, so it is desktop only. */
-@media (min-width: 997px) {
-  .navbar { backdrop-filter: saturate(160%) blur(12px); }
-}
 .navbar__title { font-family: var(--ifm-heading-font-family); font-weight: 700; letter-spacing: -0.01em; font-size: 1.2rem; }
 
 /* Sections */
@@ -166,6 +162,8 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.08; }
 .dl-steps > li:last-child { padding-bottom: 0; }
 /* Code inside running text keeps its font, without the chip that breaks a sentence up. */
 .dl-more code, .dl-lead code, .dl-tile p code, .dl-steps p code { background: transparent; border: 0; padding: 0; font-size: 0.92em; }
+/* A command name in running text never breaks at its hyphen. */
+.dl-more code { white-space: nowrap; }
 
 /* The loop, on the hero's ink: who acts at each step, and the way back when the plan was wrong. */
 .dl-section--ink { background: var(--dl-slate); color: #e7e9f6; }
@@ -229,8 +227,10 @@ a:focus-visible, button:focus-visible, .navbar__link:focus-visible, .footer__lin
   .dl-tiles { grid-template-columns: minmax(0, 1fr); }
   /* One column: the steps join top to bottom, and the paragraph under them states the way back. */
   .dl-track { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .dl-track + .dl-track { margin-top: 1rem; }
-  .dl-node + .dl-node::before { top: -1rem; left: 1.5rem; width: 1px; height: 1rem; }
+  /* The second row follows a hidden arrow, so it is a later sibling, not the next one. */
+  .dl-track ~ .dl-track { margin-top: 1rem; }
+  .dl-node + .dl-node::before,
+  .dl-track ~ .dl-track > .dl-node:first-child::before { content: ''; position: absolute; top: -1rem; left: 1.5rem; width: 1px; height: 1rem; background: rgba(255, 255, 255, 0.3); }
   .dl-back { display: none; }
 }
 @media (max-width: 700px) {
@@ -248,6 +248,15 @@ a:focus-visible, button:focus-visible, .navbar__link:focus-visible, .footer__lin
   /* The install commands fit on one line down to 320px. */
   .dl-hero__term { padding: 0.8rem 0.6rem 0.8rem; }
   .dl-hero__term pre { font-size: 0.7rem; padding: 0.75rem 0.5rem; }
+  /* The example run's longest lines wrap on a phone instead of running off the terminal. */
+  .dl-run { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* The install tabs stay one line each; the row scrolls if a phone is too narrow for them. */
+  .dl-steps .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .dl-steps .tabs__item { white-space: nowrap; padding: 0.5rem 0.55rem; font-size: 0.92rem; }
+  /* Install commands wrap on a phone, so each is read whole; trees and settings keep their
+     columns and scroll, in a smaller size so less of them is hidden. */
+  .dl-steps .tabs-container pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dl-steps pre { font-size: 0.78rem; }
   .dl-hero__kash { width: 128px; right: 20px; }
   .dl-hero__paws { width: 112px; top: 63px; right: 28px; }
   .dl-steps > li { padding-left: 0; padding-top: 3rem; }
