@@ -45,7 +45,7 @@ export default function MoreApps({current}: {current: string}): ReactNode {
           {APPS.filter((a) => a.id !== current).map((a) => (
             <li key={a.id}>
               <a className="more-apps__item" href={a.href}>
-                <img src={url(a.icon)} alt="" width={48} height={48} loading="lazy" decoding="async" />
+                <img src={url(a.icon)} alt="" width={40} height={40} loading="lazy" decoding="async" />
                 <span>
                   <strong>{a.name}</strong>
                   <span>{a.line}</span>
@@ -55,7 +55,7 @@ export default function MoreApps({current}: {current: string}): ReactNode {
           ))}
           <li>
             <a className="more-apps__item" href="https://onekash.org">
-              <img src={url('/img/apps/onekash-labs.svg')} alt="" width={48} height={48} loading="lazy" decoding="async" />
+              <img src={url('/img/apps/onekash-labs.svg')} alt="" width={40} height={40} loading="lazy" decoding="async" />
               <span>
                 <strong>OneKash Labs</strong>
                 <span>Build something with us.</span>
