@@ -42,5 +42,7 @@ devloop ships as markdown skills and agents plus a bash validator: no runtime an
 - [KashCal](https://kashcal.onekash.org): all your calendars in one private Android app.
 - [KashPass](https://kashpass.onekash.org): your KeePass vault on Android, with no internet permission.
 - [KashCake](https://kashcake.onekash.org): birthday and anniversary reminders from your contacts on Android.
+- [Kashmos](https://kashmos.com): Kash settles small decisions by reading the real night sky; free sky data under CC BY.
+- [Kash Sightings](https://kash.onekash.org): every Kash drawing, numbered, dated, and placed in the sky of its day.
 - [iCloud Calendar MCP](https://mcp.onekash.org): connect AI to your iCloud Calendar.
 - [OneKash Labs](https://onekash.org): the lab behind these projects.
