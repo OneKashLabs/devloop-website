@@ -273,16 +273,15 @@ a:focus-visible, button:focus-visible, .navbar__link:focus-visible, .footer__lin
 
 :root { --ma-line: var(--dl-line); --ma-soft: var(--dl-soft); --ma-hover: var(--dl-mist); }
 /* More from OneKash Labs: the other apps, above the footer on every page. */
-.more-apps { padding: 2.5rem 0 2.25rem; border-top: 1px solid var(--ma-line); background: var(--ifm-background-color); }
-.more-apps__title { font-size: 1.15rem; margin: 0 0 1.25rem; }
-.more-apps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1.5rem; }
-.more-apps__item { display: flex; align-items: center; gap: 0.85rem; padding: 0.5rem; margin: -0.5rem; border-radius: 14px; color: var(--ifm-font-color-base); }
+.more-apps { padding: 2rem 0 1.25rem; border-top: 1px solid var(--ma-line); background: var(--ifm-background-color); text-align: center; }
+.more-apps__title { margin: 0 0 0.75rem; font-family: inherit; font-size: 0.85rem; font-weight: 500; letter-spacing: normal; color: var(--ma-soft); }
+.more-apps__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.25rem; }
+.more-apps__item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 5.75rem; padding: 0.4rem 0.2rem; border-radius: 12px; color: var(--ma-soft); }
 .more-apps__item:hover { text-decoration: none; color: var(--ifm-font-color-base); background: var(--ma-hover); }
-.more-apps__item img { flex: none; width: 40px; height: 40px; border-radius: 10px; }
-.more-apps__item strong { display: block; font-size: 1rem; line-height: 1.25; }
-.more-apps__item strong + span { display: block; font-size: 0.9rem; line-height: 1.35; color: var(--ma-soft); }
-@media (max-width: 996px) { .more-apps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .more-apps__list { grid-template-columns: minmax(0, 1fr); } }
+.more-apps__item img { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.more-apps__item strong { font-size: 0.78rem; font-weight: 500; line-height: 1.25; }
+/* On a phone, four to a row: two even rows instead of three with one left over. */
+@media (max-width: 480px) { .more-apps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .more-apps__item { width: auto; } }
 @media (max-width: 340px) {
   .dl-hero__term pre { font-size: 0.62rem; padding: 0.7rem 0.4rem; }
 }

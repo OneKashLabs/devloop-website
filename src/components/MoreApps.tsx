@@ -32,7 +32,10 @@ const APPS: App[] = [
   },
 ];
 
-/** Shows everything else OneKash Labs makes and a link to the lab, above the footer of every page. */
+/**
+ * Shows everything else OneKash Labs makes and a link to the lab, above the footer of every page:
+ * one quiet row of icons and names, with each app's line as its tooltip.
+ */
 export default function MoreApps({current}: {current: string}): ReactNode {
   const url = useBaseUrlUtils().withBaseUrl;
   return (
@@ -44,22 +47,16 @@ export default function MoreApps({current}: {current: string}): ReactNode {
         <ul className="more-apps__list">
           {APPS.filter((a) => a.id !== current).map((a) => (
             <li key={a.id}>
-              <a className="more-apps__item" href={a.href}>
-                <img src={url(a.icon)} alt="" width={40} height={40} loading="lazy" decoding="async" />
-                <span>
-                  <strong>{a.name}</strong>
-                  <span>{a.line}</span>
-                </span>
+              <a className="more-apps__item" href={a.href} title={a.line}>
+                <img src={url(a.icon)} alt="" width={32} height={32} loading="lazy" decoding="async" />
+                <strong>{a.name}</strong>
               </a>
             </li>
           ))}
           <li>
-            <a className="more-apps__item" href="https://onekash.org">
-              <img src={url('/img/apps/onekash-labs.svg')} alt="" width={40} height={40} loading="lazy" decoding="async" />
-              <span>
-                <strong>OneKash Labs</strong>
-                <span>Build something with us.</span>
-              </span>
+            <a className="more-apps__item" href="https://onekash.org" title="Build something with us.">
+              <img src={url('/img/apps/onekash-labs.svg')} alt="" width={32} height={32} loading="lazy" decoding="async" />
+              <strong>OneKash Labs</strong>
             </a>
           </li>
         </ul>
