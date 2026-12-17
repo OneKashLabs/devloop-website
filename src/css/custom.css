@@ -1,0 +1,324 @@
+/* Fonts are served from the site itself, so a visit makes no request to a third party. */
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/figtree';
+
+/* devloop site theme, laid out like the other OneKash Labs sites. The colours come from the
+   logo: its ink for the hero, its violet as the single accent. */
+/* Fallback fonts sized to match Figtree and Bricolage Grotesque, so the page doesn't jump when the
+   web fonts arrive: regular and bold faces of Arial, Roboto (Android) and Noto Sans (Linux). */
+@font-face { font-family: 'Figtree Arial'; src: local('Arial'), local('ArialMT'); font-weight: 100 599; size-adjust: 100.72%; ascent-override: 94.32%; descent-override: 24.82%; line-gap-override: 0%; }
+@font-face { font-family: 'Figtree Arial'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 600 900; size-adjust: 96.46%; ascent-override: 98.49%; descent-override: 25.92%; line-gap-override: 0%; }
+@font-face { font-family: 'Figtree Roboto'; src: local('Roboto'), local('Roboto-Regular'); font-weight: 100 599; size-adjust: 100.94%; ascent-override: 94.12%; descent-override: 24.77%; line-gap-override: 0%; }
+@font-face { font-family: 'Figtree Roboto'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 600 900; size-adjust: 102.40%; ascent-override: 92.77%; descent-override: 24.41%; line-gap-override: 0%; }
+@font-face { font-family: 'Figtree Noto'; src: local('Noto Sans'), local('NotoSans-Regular'); font-weight: 100 599; size-adjust: 94.73%; ascent-override: 100.29%; descent-override: 26.39%; line-gap-override: 0%; }
+@font-face { font-family: 'Figtree Noto'; src: local('Noto Sans Bold'), local('NotoSans-Bold'); font-weight: 600 900; size-adjust: 91.87%; ascent-override: 103.41%; descent-override: 27.21%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Arial'; src: local('Arial'), local('ArialMT'); font-weight: 100 599; size-adjust: 104.10%; ascent-override: 89.34%; descent-override: 25.94%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Arial'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 600 900; size-adjust: 99.50%; ascent-override: 93.47%; descent-override: 27.14%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Roboto'; src: local('Roboto'), local('Roboto-Regular'); font-weight: 100 599; size-adjust: 104.30%; ascent-override: 89.17%; descent-override: 25.89%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Roboto'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 600 900; size-adjust: 105.70%; ascent-override: 87.98%; descent-override: 25.54%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Noto'; src: local('Noto Sans'), local('NotoSans-Regular'); font-weight: 100 599; size-adjust: 97.90%; ascent-override: 94.99%; descent-override: 27.58%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Noto'; src: local('Noto Sans Bold'), local('NotoSans-Bold'); font-weight: 600 900; size-adjust: 94.80%; ascent-override: 98.10%; descent-override: 28.48%; line-gap-override: 0%; }
+
+:root {
+  /* A deeper shade of the logo's violet, 6.6:1 on paper. */
+  --ifm-color-primary: #5148c4;
+  --ifm-color-primary-dark: #463dad;
+  --ifm-color-primary-darker: #3f37a0;
+  --ifm-color-primary-darkest: #342d84;
+  --ifm-color-primary-light: #6159cc;
+  --ifm-color-primary-lighter: #6b64d0;
+  --ifm-color-primary-lightest: #8a84da;
+
+  --dl-slate: #0d1124;
+  --dl-accent: #8f8cff;
+  --dl-accent-hover: #a7a5ff;
+  --dl-on-accent: #0a0e1c;
+  --dl-mist: #e9eaf6;
+  --dl-paper: #fbfbfe;
+  --dl-ink: #12172a;
+  --dl-soft: #4d546f;
+  --dl-line: rgba(18, 23, 42, 0.1);
+
+  --ifm-background-color: var(--dl-paper);
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: var(--dl-ink);
+  --ifm-font-family-base: 'Figtree Variable', 'Figtree Arial', 'Figtree Roboto', 'Figtree Noto', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Bricolage Grotesque Variable', 'Bricolage Arial', 'Bricolage Roboto', 'Bricolage Noto', 'Figtree Variable', system-ui, sans-serif;
+  --ifm-font-family-monospace: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ifm-heading-font-weight: 700;
+  --ifm-navbar-background-color: rgba(251, 251, 254, 1);
+  --ifm-navbar-shadow: inset 0 -1px 0 var(--dl-line);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #a7a5ff;
+  --ifm-color-primary-dark: #8f8cff;
+  --ifm-color-primary-darker: #837fff;
+  --ifm-color-primary-darkest: #6b66ff;
+  --ifm-color-primary-light: #bab8ff;
+  --ifm-color-primary-lighter: #c4c3ff;
+  --ifm-color-primary-lightest: #dddcff;
+
+  /* Neutral greys, darkest for the hero and the loop, so the violet and teal stay the only colour. */
+  --dl-slate: #0f1113;
+  --dl-mist: #1d2024;
+  --dl-paper: #16181b;
+  --dl-ink: #ececee;
+  --dl-soft: #b4b7bd;
+  --dl-line: rgba(255, 255, 255, 0.08);
+
+  --ifm-background-surface-color: #1d2024;
+  --ifm-navbar-background-color: rgba(22, 24, 27, 1);
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.08; }
+
+.navbar__title { font-family: var(--ifm-heading-font-family); font-weight: 700; letter-spacing: -0.01em; font-size: 1.2rem; }
+
+/* Sections */
+.dl-section { padding: 5rem 0; }
+.dl-section + .dl-section { border-top: 1px solid var(--dl-line); }
+.dl-section--mist { background: var(--dl-mist); }
+.dl-heading { font-size: clamp(1.9rem, 4vw, 2.6rem); max-width: 42rem; margin: 0 0 2.25rem; scroll-margin-top: 5rem; }
+.dl-lead { font-size: 1.15rem; color: var(--dl-soft); max-width: 42rem; margin: -1rem 0 1.5rem; }
+.dl-more { margin: 1.5rem 0 0; color: var(--dl-soft); max-width: 48rem; }
+.dl-small { margin: -0.5rem 0 1rem; font-size: 0.92rem; color: var(--dl-soft); }
+
+/* Hero: the logo's ink, like a terminal. */
+.dl-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--dl-slate);
+  color: #e7e9f6;
+  padding: clamp(4rem, 9vw, 6.5rem) 0 clamp(4rem, 8vw, 5.5rem);
+}
+/* A ghosted grid behind the hero. */
+.dl-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 75% at 75% 40%, #000 25%, transparent 78%);
+  pointer-events: none;
+}
+.dl-hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 3rem; align-items: center; }
+.dl-hero__title { font-size: clamp(2.4rem, 4.2vw, 3.5rem); line-height: 0.98; margin: 0 0 1.25rem; color: #f6f7fd; text-wrap: balance; }
+.dl-hero__lead { font-size: 1.2rem; line-height: 1.55; color: rgba(231, 233, 246, 0.85); max-width: 31rem; margin: 0 0 2rem; }
+.dl-hero__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+.dl-hero__note { margin: 1.5rem 0 0; font-size: 0.95rem; color: rgba(231, 233, 246, 0.75); }
+
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.4rem; border-radius: 999px;
+  font-weight: 700; font-size: 1.02rem; line-height: 1.2;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.dl-btn:hover { text-decoration: none; transform: translateY(-1px); }
+.dl-btn--accent { background: var(--dl-accent); color: var(--dl-on-accent); }
+.dl-btn--accent:hover { color: var(--dl-on-accent); background: var(--dl-accent-hover); }
+.dl-btn--line { border: 1.5px solid rgba(255, 255, 255, 0.4); color: #f6f7fd; }
+.dl-btn--line:hover { color: #f6f7fd; border-color: #f6f7fd; }
+
+/* Kash stands behind the terminal, face above its top edge, paws on the frame. */
+.dl-hero__art { position: relative; padding-top: 92px; min-width: 0; }
+.dl-hero__kash { position: absolute; z-index: 0; top: 0; right: 36px; width: 156px; height: auto; pointer-events: none; }
+.dl-hero__paws { position: absolute; z-index: 2; top: 76px; right: 46px; width: 136px; height: auto; pointer-events: none; }
+
+/* The install commands, in a terminal window. */
+.dl-hero__term { position: relative; z-index: 1; border-radius: 16px; background: #070a16; border: 1px solid #2c3360; padding: 0.9rem 1rem 1rem; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6); min-width: 0; }
+.dl-term__bar { display: flex; gap: 6px; margin: 0 0 0.8rem 0.2rem; }
+.dl-term__bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c3360; }
+/* An example run: the review catches a bug, the fix is re-reviewed, you approve. */
+.dl-run { margin: 0; padding: 0.1rem 0.5rem 0.5rem; background: transparent; color: #d9dcf2; font-size: 0.86rem; line-height: 1.6; white-space: pre; overflow-x: auto; }
+.dl-run__cmd { color: #f6f7fd; }
+.dl-run__cmd::before { content: '> '; color: var(--dl-accent); }
+.dl-run__dim { color: rgba(217, 220, 242, 0.6); }
+.dl-run__agent { color: var(--dl-accent); }
+.dl-run__fail { color: #ff9b8a; font-weight: 700; }
+.dl-run__pass { color: #8fe3b8; font-weight: 700; }
+.dl-run__you { color: #f6f7fd; font-weight: 700; }
+.dl-term__or { margin: 0.6rem 0 0; padding: 0.7rem 0.5rem 0; border-top: 1px solid #1f2547; font-size: 0.85rem; color: rgba(231, 233, 246, 0.72); }
+.dl-term__or a { color: var(--dl-accent); text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* In dark mode the page shares the hero's family, so a hairline marks where the hero ends. */
+[data-theme='dark'] .dl-hero { border-bottom: 1px solid var(--dl-line); }
+
+/* Statement under the hero */
+.dl-statement { padding: 2.75rem 0; border-bottom: 1px solid var(--dl-line); }
+.dl-statement h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 0.5rem; }
+.dl-statement p { font-size: 1.12rem; color: var(--dl-soft); margin: 0 0 0.5rem; max-width: 44rem; }
+.dl-statement a { font-weight: 600; }
+
+/* Two-column lists, each item under a hairline. */
+.dl-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+.dl-tile { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--dl-line); }
+.dl-tile h3 { font-size: 1.2rem; margin: 0 0 0.3rem; }
+.dl-tile p { margin: 0; color: var(--dl-soft); }
+
+/* Numbered steps: the loop and the install */
+.dl-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 48rem; }
+.dl-steps > li { counter-increment: step; position: relative; padding: 0 0 2rem 3.4rem; }
+.dl-steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -0.1rem;
+  width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dl-slate); color: var(--dl-accent); font-weight: 700;
+}
+[data-theme='dark'] .dl-steps > li::before { background: var(--dl-accent); color: var(--dl-on-accent); }
+.dl-steps h3 { font-size: 1.2rem; margin: 0 0 0.3rem; }
+.dl-steps p { margin: 0 0 1rem; }
+.dl-steps .tabs-container { margin-bottom: 1rem; }
+.dl-steps > li:last-child { padding-bottom: 0; }
+/* Code inside running text keeps its font, without the chip that breaks a sentence up. */
+.dl-more code, .dl-lead code, .dl-tile p code, .dl-steps p code { background: transparent; border: 0; padding: 0; font-size: 0.92em; }
+/* A command name in running text never breaks at its hyphen. */
+.dl-more code { white-space: nowrap; }
+
+/* The loop, on the hero's ink: who acts at each step, and the way back when the plan was wrong. */
+.dl-section--ink { background: var(--dl-slate); color: #e7e9f6; }
+.dl-section--ink .dl-heading { color: #f6f7fd; }
+.dl-section--ink .dl-more { color: rgba(231, 233, 246, 0.8); max-width: 48rem; }
+.dl-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.dl-node { position: relative; padding: 0.9rem 1rem 1rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.03); }
+/* A short line joins each step to the next. */
+.dl-node + .dl-node::before { content: ''; position: absolute; top: 50%; left: -1.5rem; width: 1.5rem; height: 1px; background: rgba(255, 255, 255, 0.3); }
+.dl-node__kind { display: block; font-size: 0.8rem; color: rgba(231, 233, 246, 0.62); }
+.dl-node h3 { font-size: 1.05rem; margin: 0.3rem 0 0.35rem; color: #f6f7fd; }
+.dl-node h3 code { background: rgba(255, 255, 255, 0.08); border: 0; color: #f6f7fd; font-size: 0.98rem; padding: 0.05rem 0.4rem; }
+.dl-node p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: rgba(231, 233, 246, 0.78); }
+.dl-node--agent { border-color: var(--dl-accent); background: rgba(143, 140, 255, 0.1); }
+.dl-node--agent .dl-node__kind { color: var(--dl-accent); }
+/* The checkpoints are where you act, so they are the one solid card. */
+.dl-node--you { background: #f6f7fd; border-color: #f6f7fd; }
+.dl-node--you .dl-node__kind, .dl-node--you p { color: #4d546f; }
+.dl-node--you h3 { color: var(--dl-slate); }
+.dl-back { position: relative; height: 56px; margin: 0.4rem 0; }
+.dl-back svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dl-back svg path { fill: none; stroke: var(--dl-accent); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.dl-back marker path { fill: var(--dl-accent); stroke: none; }
+.dl-back span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 0 0.6rem; background: var(--dl-slate); color: var(--dl-accent); font-size: 0.88rem; white-space: nowrap; }
+
+/* Ad-hoc prompting against devloop, one row per problem. */
+.dl-compare { display: table; width: 100%; border-collapse: collapse; margin: 0; }
+.dl-compare tr, .dl-compare tr:nth-child(2n) { background: transparent; border: 0; }
+.dl-compare th, .dl-compare td { border: 0; border-top: 1px solid var(--dl-line); padding: 1rem 1.5rem 1rem 0; text-align: left; vertical-align: top; background: transparent; }
+.dl-compare thead, .dl-compare thead tr { background: transparent; }
+.dl-compare thead th { border-top: 0; padding-top: 0; font-family: var(--ifm-heading-font-family); font-size: 1.05rem; }
+.dl-compare tbody th { width: 20%; font-family: var(--ifm-heading-font-family); font-size: 1.05rem; }
+.dl-compare td:nth-child(2) { color: var(--dl-soft); }
+
+/* Footer: one centred row of links, as on the other app sites. */
+.footer {
+  --ifm-footer-background-color: var(--dl-mist);
+  --ifm-footer-color: var(--dl-soft);
+  --ifm-footer-link-color: var(--dl-ink);
+  --ifm-footer-link-hover-color: var(--ifm-color-primary);
+  padding: 1.5rem 0 1.25rem;
+  border-top: 1px solid var(--dl-line);
+  font-size: 0.88rem;
+}
+.footer__links { margin-bottom: 0.6rem; display: flex; justify-content: center; }
+.footer__title { display: none; }
+.footer__col { margin-bottom: 0; }
+.footer .col { --ifm-spacing-horizontal: 0; }
+.footer__items { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.5rem; }
+.footer__item { padding: 0; }
+.footer__bottom { font-size: 0.82rem; color: var(--dl-soft); }
+.footer__bottom a { color: var(--ifm-color-primary); }
+
+/* Keyboard focus */
+a:focus-visible, button:focus-visible, .navbar__link:focus-visible, .footer__link-item:focus-visible {
+  outline: 3px solid var(--dl-accent); outline-offset: 2px; border-radius: 6px;
+}
+
+@media (max-width: 996px) {
+  .dl-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .dl-tiles { grid-template-columns: minmax(0, 1fr); }
+  /* One column: the steps join top to bottom, and the paragraph under them states the way back. */
+  .dl-track { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  /* The second row follows a hidden arrow, so it is a later sibling, not the next one. */
+  .dl-track ~ .dl-track { margin-top: 1rem; }
+  .dl-node + .dl-node::before,
+  .dl-track ~ .dl-track > .dl-node:first-child::before { content: ''; position: absolute; top: -1rem; left: 1.5rem; width: 1px; height: 1rem; background: rgba(255, 255, 255, 0.3); }
+  .dl-back { display: none; }
+}
+@media (max-width: 700px) {
+  .dl-compare thead { display: none; }
+  .dl-compare tr { display: block; padding: 0.9rem 0; border-top: 1px solid var(--dl-line); }
+  .dl-compare th, .dl-compare td { display: block; width: auto; border: 0; padding: 0.15rem 0; }
+  .dl-compare tbody th { width: auto; }
+  .dl-compare td:nth-child(2)::before { content: 'Ad-hoc prompting: '; font-weight: 600; color: var(--dl-ink); }
+  .dl-compare td:nth-child(3)::before { content: 'With devloop: '; font-weight: 600; }
+}
+@media (max-width: 600px) {
+  .dl-section { padding: 3.5rem 0; }
+  .dl-hero__title { font-size: clamp(2rem, 10vw, 2.5rem); }
+  .dl-hero__art { padding-top: 76px; }
+  /* The install commands fit on one line down to 320px. */
+  .dl-hero__term { padding: 0.8rem 0.6rem 0.8rem; }
+  .dl-hero__term pre { font-size: 0.7rem; padding: 0.75rem 0.5rem; }
+  /* The example run's longest lines wrap on a phone instead of running off the terminal. */
+  .dl-run { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* The install tabs stay one line each; the row scrolls if a phone is too narrow for them. */
+  .dl-steps .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .dl-steps .tabs__item { white-space: nowrap; padding: 0.5rem 0.55rem; font-size: 0.92rem; }
+  /* Install commands wrap on a phone, so each is read whole; trees and settings keep their
+     columns and scroll, in a smaller size so less of them is hidden. */
+  .dl-steps .tabs-container pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dl-steps pre { font-size: 0.78rem; }
+  .dl-hero__kash { width: 128px; right: 20px; }
+  .dl-hero__paws { width: 112px; top: 63px; right: 28px; }
+  .dl-steps > li { padding-left: 0; padding-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dl-btn:hover { transform: none; }
+}
+
+/* Links inside running text are underlined, so they don't rely on colour alone. */
+.dl-statement a, .dl-steps p a, .dl-more a, .dl-tile p a, .dl-small a {
+  text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px;
+}
+
+:root { --ma-line: var(--dl-line); --ma-soft: var(--dl-soft); --ma-hover: var(--dl-mist); }
+/* More from OneKash Labs: the other apps, above the footer on every page. */
+.more-apps { padding: 2rem 0 1.25rem; border-top: 1px solid var(--ma-line); background: var(--ifm-background-color); text-align: center; }
+.more-apps__title { margin: 0 0 0.75rem; font-family: inherit; font-size: 0.85rem; font-weight: 500; letter-spacing: normal; color: var(--ma-soft); }
+.more-apps__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.25rem; }
+.more-apps__item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 5.75rem; padding: 0.4rem 0.2rem; border-radius: 12px; color: var(--ma-soft); }
+.more-apps__item:hover { text-decoration: none; color: var(--ifm-font-color-base); background: var(--ma-hover); }
+.more-apps__item img { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.more-apps__item strong { font-size: 0.78rem; font-weight: 500; line-height: 1.25; }
+/* On a phone, three to a row: two even rows of the six apps. */
+.more-apps__title a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.more-apps__title a:hover { color: var(--ifm-font-color-base); }
+@media (max-width: 480px) { .more-apps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .more-apps__item { width: auto; } }
+@media (max-width: 340px) {
+  .dl-hero__term pre { font-size: 0.62rem; padding: 0.7rem 0.4rem; }
+}
+
+/* Command names in step headings read as code, in the heading's size. */
+.dl-steps h3 code { font-size: 1.05rem; padding: 0.1rem 0.45rem; }
+.dl-steps + .dl-tiles { margin-top: 1rem; }
+.dl-code { max-width: 48rem; }
+
+/* Dark mode: a checkpoint is the accent, not white, so it stands out without glare. */
+[data-theme='dark'] .dl-node--you { background: var(--dl-accent); border-color: var(--dl-accent); }
+[data-theme='dark'] .dl-node--you h3 { color: var(--dl-on-accent); }
+[data-theme='dark'] .dl-node--you .dl-node__kind, [data-theme='dark'] .dl-node--you p { color: rgba(10, 14, 28, 0.78); }
+[data-theme='dark'] .dl-node--agent { background: rgba(143, 140, 255, 0.14); }
+
+[data-theme='dark'] .dl-hero__term { background: #0a0b0d; border-color: #2a2d33; }
+[data-theme='dark'] .dl-term__bar i { background: #2a2d33; }
+[data-theme='dark'] .dl-term__or { border-top-color: #24272c; }
+[data-theme='dark'] .dl-node:not(.dl-node--you) { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
+[data-theme='dark'] .dl-node.dl-node--agent { border-color: var(--dl-accent); background: rgba(143, 140, 255, 0.1); }
+[data-theme='dark'] .dl-back span { background: var(--dl-slate); }
+/* The hero and the loop share the ink, so a hairline marks where the hero ends. */
+main > .dl-section--ink:first-child { border-top: 1px solid rgba(255, 255, 255, 0.1); }
